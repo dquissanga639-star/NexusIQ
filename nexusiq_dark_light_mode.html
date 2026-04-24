@@ -1,0 +1,452 @@
+
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Syne:wght@700;800&display=swap');
+
+  :root {
+    --app-bg: #020917;
+    --app-surface: #08142f;
+    --app-surface2: #0d1e3d;
+    --app-border: rgba(0,212,255,0.10);
+    --app-border-hover: rgba(0,212,255,0.25);
+    --app-accent: #00d4ff;
+    --app-accent2: #7b31ff;
+    --app-text: #e2e8f4;
+    --app-text2: #8ca0bc;
+    --app-text3: rgba(140,160,188,0.45);
+    --app-tag-bg: rgba(0,212,255,0.08);
+    --app-tag-border: rgba(0,212,255,0.18);
+    --app-tag-text: #00d4ff;
+    --app-card-hover: rgba(0,212,255,0.04);
+    --app-item-active: rgba(0,212,255,0.08);
+    --app-rank1-bg: rgba(255,183,0,0.12); --app-rank1-c: #ffd700; --app-rank1-b: rgba(255,183,0,0.25);
+    --app-rank2-bg: rgba(192,192,192,0.10); --app-rank2-c: #c0c0c0; --app-rank2-b: rgba(192,192,192,0.2);
+    --app-rank3-bg: rgba(205,127,50,0.10); --app-rank3-c: #cd7f32; --app-rank3-b: rgba(205,127,50,0.2);
+    --app-btn-bg: rgba(0,212,255,0.10);
+    --app-btn-border: rgba(0,212,255,0.28);
+    --app-score-bar: rgba(255,255,255,0.06);
+    --app-stat-border: rgba(0,212,255,0.06);
+    --app-sidebar-bg: rgba(8,20,48,0.7);
+    --app-header-bg: rgba(2,9,23,0.96);
+    --app-badge-bg: rgba(0,212,255,0.08);
+    --app-badge-border: rgba(0,212,255,0.20);
+    --app-search-bg: rgba(255,255,255,0.04);
+  }
+
+  .light-mode {
+    --app-bg: #f0f4f8;
+    --app-surface: #ffffff;
+    --app-surface2: #f7f9fc;
+    --app-border: rgba(30,80,160,0.10);
+    --app-border-hover: rgba(0,130,200,0.30);
+    --app-accent: #0070c0;
+    --app-accent2: #5b21b6;
+    --app-text: #0f1e35;
+    --app-text2: #4a6080;
+    --app-text3: rgba(74,96,128,0.4);
+    --app-tag-bg: rgba(0,112,192,0.07);
+    --app-tag-border: rgba(0,112,192,0.20);
+    --app-tag-text: #005fa0;
+    --app-card-hover: rgba(0,112,192,0.04);
+    --app-item-active: rgba(0,112,192,0.07);
+    --app-rank1-bg: rgba(180,130,0,0.10); --app-rank1-c: #9a6e00; --app-rank1-b: rgba(180,130,0,0.22);
+    --app-rank2-bg: rgba(100,100,110,0.10); --app-rank2-c: #555565; --app-rank2-b: rgba(100,100,110,0.20);
+    --app-rank3-bg: rgba(140,80,30,0.10); --app-rank3-c: #8b4a1a; --app-rank3-b: rgba(140,80,30,0.18);
+    --app-btn-bg: rgba(0,112,192,0.07);
+    --app-btn-border: rgba(0,112,192,0.30);
+    --app-score-bar: rgba(0,0,0,0.06);
+    --app-stat-border: rgba(0,112,192,0.08);
+    --app-sidebar-bg: rgba(240,244,248,0.9);
+    --app-header-bg: rgba(255,255,255,0.97);
+    --app-badge-bg: rgba(0,112,192,0.08);
+    --app-badge-border: rgba(0,112,192,0.18);
+    --app-search-bg: rgba(0,0,0,0.03);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  .corp {
+    font-family: 'Space Grotesk', sans-serif;
+    background: var(--app-bg);
+    color: var(--app-text);
+    border-radius: 14px;
+    overflow: hidden;
+    transition: background 0.35s, color 0.35s;
+    min-height: 580px;
+  }
+
+  .hdr {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 16px 24px;
+    background: var(--app-header-bg);
+    border-bottom: 1px solid var(--app-border);
+    transition: background 0.35s, border-color 0.35s;
+  }
+
+  .logo { display: flex; align-items: center; gap: 10px; }
+
+  .logo-icon {
+    width: 34px; height: 34px; border-radius: 8px;
+    background: linear-gradient(135deg, var(--app-accent), var(--app-accent2));
+    display: flex; align-items: center; justify-content: center;
+    font-size: 15px; color: #fff; font-weight: 700;
+    transition: background 0.35s;
+  }
+
+  .logo-name {
+    font-family: 'Syne', sans-serif; font-size: 16px; font-weight: 800;
+    color: var(--app-text); letter-spacing: -0.3px;
+    transition: color 0.35s;
+  }
+  .logo-name span { color: var(--app-accent); transition: color 0.35s; }
+
+  .hdr-right { display: flex; align-items: center; gap: 10px; }
+
+  .badge {
+    display: flex; align-items: center; gap: 5px;
+    background: var(--app-badge-bg);
+    border: 1px solid var(--app-badge-border);
+    border-radius: 20px; padding: 4px 12px;
+    font-size: 10px; color: var(--app-accent);
+    font-weight: 500; letter-spacing: 0.6px; text-transform: uppercase;
+    transition: all 0.35s;
+  }
+
+  .pdot { width: 5px; height: 5px; border-radius: 50%; background: var(--app-accent); animation: pdot 2s infinite; }
+  @keyframes pdot { 0%,100%{opacity:1} 50%{opacity:.3} }
+
+  .theme-btn {
+    width: 34px; height: 34px; border-radius: 8px; cursor: pointer;
+    border: 1px solid var(--app-border); background: var(--app-surface);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 15px; transition: all 0.2s; color: var(--app-text);
+  }
+  .theme-btn:hover { border-color: var(--app-accent); }
+
+  .layout { display: grid; grid-template-columns: 300px 1fr; min-height: 520px; }
+
+  .sbar {
+    background: var(--app-sidebar-bg);
+    border-right: 1px solid var(--app-border);
+    padding: 20px 16px;
+    display: flex; flex-direction: column; gap: 16px;
+    transition: background 0.35s, border-color 0.35s;
+  }
+
+  .slabel {
+    font-size: 10px; font-weight: 600; letter-spacing: 1.4px;
+    text-transform: uppercase; color: var(--app-accent); opacity: 0.7;
+    margin-bottom: 6px; transition: color 0.35s;
+  }
+
+  .sbox { position: relative; }
+  .sbox input {
+    width: 100%;
+    background: var(--app-search-bg);
+    border: 1px solid var(--app-border);
+    border-radius: 9px; padding: 9px 12px 9px 34px;
+    color: var(--app-text);
+    font-family: 'Space Grotesk', sans-serif; font-size: 12px;
+    outline: none; transition: all 0.2s;
+  }
+  .sbox input:focus { border-color: var(--app-accent); }
+  .sbox input::placeholder { color: var(--app-text3); }
+  .sicon { position: absolute; left: 11px; top: 50%; transform: translateY(-50%); font-size: 13px; color: var(--app-accent); opacity: 0.6; pointer-events: none; }
+
+  .plist { display: flex; flex-direction: column; gap: 2px; max-height: 350px; overflow-y: auto; scrollbar-width: thin; scrollbar-color: var(--app-border) transparent; }
+
+  .pitem {
+    display: flex; align-items: center; gap: 8px;
+    padding: 9px 10px; border-radius: 7px; cursor: pointer;
+    border: 1px solid transparent; transition: all 0.15s;
+  }
+  .pitem:hover { background: var(--app-card-hover); border-color: var(--app-border); }
+  .pitem.active { background: var(--app-item-active); border-color: var(--app-border-hover); }
+
+  .pav {
+    width: 30px; height: 30px; border-radius: 7px; flex-shrink: 0;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 10px; font-weight: 700; letter-spacing: -0.2px;
+  }
+
+  .pinfo { flex: 1; min-width: 0; }
+  .pname { font-size: 12px; font-weight: 500; color: var(--app-text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .pid { font-size: 10px; color: var(--app-text3); margin-top: 1px; }
+  .parrow { color: var(--app-accent); font-size: 11px; opacity: 0; transition: opacity 0.15s; }
+  .pitem.active .parrow, .pitem:hover .parrow { opacity: 1; }
+
+  .statsbar {
+    display: flex; gap: 14px; padding-top: 10px;
+    border-top: 1px solid var(--app-stat-border);
+    transition: border-color 0.35s;
+  }
+  .sval { font-family: 'Syne', sans-serif; font-size: 15px; font-weight: 800; color: var(--app-accent); }
+  .slbl { font-size: 9px; color: var(--app-text3); text-transform: uppercase; letter-spacing: 0.5px; }
+
+  .mpanel { padding: 20px 24px; display: flex; flex-direction: column; gap: 16px; background: var(--app-bg); transition: background 0.35s; }
+
+  .pcard {
+    background: var(--app-surface);
+    border: 1px solid var(--app-border);
+    border-radius: 12px; padding: 16px 18px; display: none;
+    transition: all 0.35s;
+  }
+  .pcard.vis { display: block; }
+
+  .pcardh { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; }
+  .pcname { font-family: 'Syne', sans-serif; font-size: 14px; font-weight: 700; color: var(--app-text); }
+  .pcid { font-size: 10px; color: var(--app-accent); opacity: 0.6; margin-top: 2px; }
+
+  .topnc { display: flex; align-items: center; gap: 8px; }
+  .topnc label { font-size: 11px; color: var(--app-text2); }
+  .topnc input[type=range] { width: 70px; accent-color: var(--app-accent); }
+  .topnv { font-size: 12px; font-weight: 600; color: var(--app-accent); min-width: 14px; text-align: center; }
+
+  .tags { display: flex; flex-wrap: wrap; gap: 5px; }
+  .tag {
+    background: var(--app-tag-bg); border: 1px solid var(--app-tag-border);
+    border-radius: 5px; padding: 2px 9px;
+    font-size: 10px; color: var(--app-tag-text); font-weight: 500;
+    transition: all 0.35s;
+  }
+
+  .btnrun {
+    display: flex; align-items: center; justify-content: center; gap: 7px;
+    width: 100%; padding: 11px;
+    background: var(--app-btn-bg);
+    border: 1px solid var(--app-btn-border);
+    border-radius: 9px; color: var(--app-accent);
+    font-family: 'Space Grotesk', sans-serif; font-size: 12px; font-weight: 600;
+    cursor: pointer; letter-spacing: 0.3px; text-transform: uppercase;
+    transition: all 0.2s; margin-top: 12px;
+  }
+  .btnrun:hover { opacity: 0.85; transform: translateY(-1px); }
+  .btnrun:disabled { opacity: 0.35; cursor: not-allowed; transform: none; }
+
+  .rarea { flex: 1; }
+  .rhdr { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+  .rtitle { font-family: 'Syne', sans-serif; font-size: 13px; font-weight: 700; color: var(--app-text); }
+  .rsub { font-size: 10px; color: var(--app-text2); margin-top: 2px; }
+
+  .empty {
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    height: 260px; color: var(--app-text3); text-align: center; gap: 10px;
+  }
+  .eicon {
+    width: 50px; height: 50px; border-radius: 12px;
+    background: var(--app-tag-bg); border: 1px solid var(--app-border);
+    display: flex; align-items: center; justify-content: center; font-size: 20px;
+    transition: all 0.35s;
+  }
+  .etxt { font-size: 12px; line-height: 1.6; max-width: 200px; color: var(--app-text2); }
+
+  .loading { display: none; flex-direction: column; align-items: center; justify-content: center; height: 160px; gap: 12px; }
+  .loading.vis { display: flex; }
+  .spin { width: 28px; height: 28px; border: 2px solid var(--app-border); border-top-color: var(--app-accent); border-radius: 50%; animation: spin 0.8s linear infinite; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  .ltxt { font-size: 11px; color: var(--app-accent); opacity: 0.7; letter-spacing: 0.4px; }
+
+  .rccards { display: flex; flex-direction: column; gap: 8px; }
+
+  .rccard {
+    background: var(--app-surface);
+    border: 1px solid var(--app-border);
+    border-radius: 10px; padding: 14px 16px;
+    display: flex; align-items: center; gap: 14px;
+    cursor: pointer; transition: all 0.2s;
+    animation: slideIn 0.4s ease forwards; opacity: 0; transform: translateY(6px);
+  }
+  @keyframes slideIn { to { opacity:1; transform: translateY(0); } }
+  .rccard:hover { border-color: var(--app-accent); background: var(--app-card-hover); }
+
+  .rank { width: 34px; height: 34px; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-family: 'Syne', sans-serif; font-size: 14px; font-weight: 800; flex-shrink: 0; }
+  .r1 { background: var(--app-rank1-bg); color: var(--app-rank1-c); border: 1px solid var(--app-rank1-b); }
+  .r2 { background: var(--app-rank2-bg); color: var(--app-rank2-c); border: 1px solid var(--app-rank2-b); }
+  .r3 { background: var(--app-rank3-bg); color: var(--app-rank3-c); border: 1px solid var(--app-rank3-b); }
+
+  .rinfo { flex: 1; min-width: 0; }
+  .rtname { font-size: 12px; font-weight: 600; color: var(--app-text); margin-bottom: 4px; }
+  .rttags { display: flex; flex-wrap: wrap; gap: 3px; }
+  .rttag { font-size: 9px; color: var(--app-tag-text); background: var(--app-tag-bg); border-radius: 3px; padding: 1px 6px; transition: all 0.35s; }
+
+  .rscore { flex-shrink: 0; text-align: right; }
+  .snum { font-family: 'Syne', sans-serif; font-size: 17px; font-weight: 800; color: var(--app-accent); transition: color 0.35s; }
+  .slbl2 { font-size: 9px; color: var(--app-text3); text-transform: uppercase; letter-spacing: 0.5px; }
+  .sbarw { width: 56px; height: 3px; background: var(--app-score-bar); border-radius: 2px; margin-top: 4px; overflow: hidden; }
+  .sbarf { height: 100%; background: linear-gradient(90deg, var(--app-accent), var(--app-accent2)); border-radius: 2px; transition: width 0.6s ease, background 0.35s; }
+</style>
+
+<h2 class="sr-only" style="position:absolute;left:-9999px">NexusIQ — Otimizador de Treinamento Corporativo com algoritmo TF-IDF</h2>
+
+<div class="corp" id="app">
+  <div class="hdr">
+    <div class="logo">
+      <div class="logo-icon">N</div>
+      <div class="logo-name">NEXUS<span>IQ</span></div>
+    </div>
+    <div class="hdr-right">
+      <div class="badge"><div class="pdot"></div>Motor TF-IDF ativo</div>
+      <button class="theme-btn" id="themeBtn" title="Alternar tema" onclick="toggleTheme()">☀</button>
+    </div>
+  </div>
+
+  <div class="layout">
+    <div class="sbar">
+      <div>
+        <div class="slabel">Perfis corporativos</div>
+        <div class="sbox">
+          <span class="sicon">⌕</span>
+          <input type="text" id="searchInput" placeholder="Buscar departamento..." />
+        </div>
+      </div>
+      <div class="plist" id="profileList"></div>
+      <div class="statsbar">
+        <div><div class="sval">500</div><div class="slbl">Perfis</div></div>
+        <div><div class="sval">1000</div><div class="slbl">Cursos</div></div>
+        <div><div class="sval" id="statTags">—</div><div class="slbl">Tags</div></div>
+      </div>
+    </div>
+
+    <div class="mpanel">
+      <div class="pcard" id="profileCard">
+        <div class="pcardh">
+          <div>
+            <div class="pcname" id="cardName">—</div>
+            <div class="pcid" id="cardId">ID #—</div>
+          </div>
+          <div class="topnc">
+            <label>Top</label>
+            <input type="range" id="topNSlider" min="1" max="10" value="3" step="1" />
+            <div class="topnv" id="topNVal">3</div>
+          </div>
+        </div>
+        <div class="tags" id="profileTags"></div>
+        <button class="btnrun" id="btnRun">⚡ Gerar recomendações com IA</button>
+      </div>
+
+      <div class="rarea">
+        <div class="empty" id="emptyState">
+          <div class="eicon">🎯</div>
+          <div class="etxt">Selecione um perfil ao lado para gerar recomendações personalizadas</div>
+        </div>
+        <div class="loading" id="loadingState">
+          <div class="spin"></div>
+          <div class="ltxt">Calculando similaridade vetorial...</div>
+        </div>
+        <div id="resultsContainer" style="display:none">
+          <div class="rhdr">
+            <div>
+              <div class="rtitle">Recomendações personalizadas</div>
+              <div class="rsub" id="resultsSubtitle"></div>
+            </div>
+          </div>
+          <div class="rccards" id="recCards"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+(function(){
+const PERFIS=[{id:101,nome:"Departamento de RH",tags:"redes-sociais java design-thinking"},{id:102,nome:"Departamento de Vendas",tags:"atendimento criatividade vendas"},{id:103,nome:"Departamento de Logística",tags:"design-thinking liderança automação eficiência-operacional atendimento"},{id:104,nome:"Departamento de P&D",tags:"compliance eficiência-operacional criatividade programação analytics projetos"},{id:105,nome:"Saúde Ocupacional",tags:"clientes inteligência-artificial atendimento contabilidade tomada-decisoes marketing"},{id:106,nome:"Departamento de Design",tags:"contabilidade liderança segurança-da-informação dados compliance"},{id:107,nome:"Design & Comunicação",tags:"comunicação tomada-decisoes liderança automação produtividade"},{id:108,nome:"Atendimento ao Cliente",tags:"SEO metas analytics inteligência-artificial"},{id:109,nome:"Design & Tecnologia",tags:"java comunicação automação clientes SEO dados"},{id:110,nome:"Gestão Corporativa",tags:"desenvolvimento compliance eficiência-operacional"},{id:111,nome:"Finanças",tags:"compliance contabilidade dados analytics"},{id:112,nome:"Marketing Digital",tags:"SEO marketing criatividade redes-sociais comunicação"},{id:113,nome:"Tecnologia da Informação",tags:"python java programação dados segurança-da-informação"},{id:114,nome:"Operações",tags:"automação eficiência-operacional produtividade projetos"},{id:115,nome:"Jurídico",tags:"compliance liderança tomada-decisoes gestão"},{id:116,nome:"Comercial",tags:"vendas negociação clientes atendimento metas"},{id:117,nome:"Projetos Estratégicos",tags:"projetos liderança analytics tomada-decisoes desenvolvimento"},{id:118,nome:"Inovação",tags:"inteligência-artificial criatividade design-thinking automação python"},{id:119,nome:"Suporte Técnico",tags:"suporte java dados comunicação"},{id:120,nome:"Recursos Corporativos",tags:"gestão produtividade metas desenvolvimento compliance"}];
+
+const TREIN=[{id:1,titulo:"Curso de SEO",tags:"comunicação suporte desenvolvimento vendas"},{id:2,titulo:"Curso de Comunicação",tags:"comunicação metas atendimento criatividade"},{id:3,titulo:"Segurança da Informação",tags:"eficiência-operacional analytics atendimento"},{id:4,titulo:"Automação Avançada",tags:"vendas tomada-decisoes criatividade"},{id:5,titulo:"Automação com Python",tags:"python analytics eficiência-operacional liderança SEO"},{id:6,titulo:"Marketing Estratégico",tags:"contabilidade criatividade automação design-thinking"},{id:7,titulo:"Finanças Corporativas",tags:"automação compliance programação"},{id:8,titulo:"Contabilidade Prática",tags:"produtividade projetos atendimento design-thinking java vendas"},{id:9,titulo:"Negociação & Resultados",tags:"SEO atendimento liderança gestão"},{id:10,titulo:"Java Avançado",tags:"marketing vendas clientes suporte produtividade"},{id:11,titulo:"Liderança Executiva",tags:"liderança tomada-decisoes gestão comunicação projetos"},{id:12,titulo:"Analytics & BI",tags:"analytics dados python inteligência-artificial"},{id:13,titulo:"Design Thinking",tags:"design-thinking criatividade inovação projetos"},{id:14,titulo:"Gestão de Projetos",tags:"projetos metas liderança desenvolvimento"},{id:15,titulo:"Python para Dados",tags:"python dados analytics programação"},{id:16,titulo:"Compliance Corporativo",tags:"compliance gestão liderança tomada-decisoes"},{id:17,titulo:"IA na Empresa",tags:"inteligência-artificial python analytics automação"},{id:18,titulo:"Redes Sociais Corp.",tags:"redes-sociais comunicação marketing SEO"},{id:19,titulo:"Atendimento ao Cliente",tags:"atendimento clientes comunicação metas"},{id:20,titulo:"Eficiência Operacional",tags:"eficiência-operacional produtividade automação gestão"},{id:21,titulo:"Programação Full Stack",tags:"programação java python desenvolvimento"},{id:22,titulo:"Dados & Decisões",tags:"dados analytics tomada-decisoes compliance"},{id:23,titulo:"Criatividade & Inovação",tags:"criatividade design-thinking comunicação projetos"},{id:24,titulo:"Marketing Digital",tags:"marketing SEO redes-sociais criatividade"},{id:25,titulo:"Suporte e Help Desk",tags:"suporte atendimento comunicação clientes"},{id:26,titulo:"Produtividade Empresarial",tags:"produtividade metas gestão eficiência-operacional"},{id:27,titulo:"Segurança Cibernética",tags:"segurança-da-informação compliance dados programação"},{id:28,titulo:"Logística & Supply Chain",tags:"eficiência-operacional automação projetos gestão"},{id:29,titulo:"Vendas Consultivas",tags:"vendas negociação clientes atendimento"},{id:30,titulo:"Gestão de Pessoas",tags:"liderança comunicação desenvolvimento projetos"}];
+
+const colors=['#0ea5e9','#8b5cf6','#10b981','#f59e0b','#ef4444','#06b6d4','#ec4899'];
+function initials(n){return n.split(' ').slice(-2).map(w=>w[0]).join('').toUpperCase().slice(0,2);}
+function col(id){return colors[id%colors.length];}
+
+let isDark=true, selected=null, topN=3;
+
+function toggleTheme(){
+  isDark=!isDark;
+  const app=document.getElementById('app');
+  app.classList.toggle('light-mode',!isDark);
+  document.getElementById('themeBtn').textContent=isDark?'☀':'☾';
+}
+window.toggleTheme=toggleTheme;
+
+function tfidf(docs,query){
+  const all=[...docs,query];
+  const vocab={};
+  all.forEach(d=>d.toLowerCase().split(/\s+/).forEach(t=>{vocab[t]=true;}));
+  const terms=Object.keys(vocab);
+  const N=all.length;
+  function tf(doc,t){const w=doc.toLowerCase().split(/\s+/);return w.filter(x=>x===t).length/w.length;}
+  function idf(t){const df=all.filter(d=>d.toLowerCase().includes(t)).length;return Math.log((N+1)/(df+1))+1;}
+  function vec(doc){return terms.map(t=>tf(doc,t)*idf(t));}
+  function cos(a,b){let d=0,na=0,nb=0;for(let i=0;i<a.length;i++){d+=a[i]*b[i];na+=a[i]*a[i];nb+=b[i]*b[i];}return(na&&nb)?d/(Math.sqrt(na)*Math.sqrt(nb)):0;}
+  const qv=vec(query);
+  return docs.map((doc,i)=>({index:i,score:cos(vec(doc),qv)}));
+}
+
+const allTags=new Set();
+TREIN.forEach(t=>t.tags.split(' ').forEach(tag=>allTags.add(tag)));
+document.getElementById('statTags').textContent=allTags.size;
+
+const plist=document.getElementById('profileList');
+const search=document.getElementById('searchInput');
+
+function renderProfiles(filter){
+  const term=(filter||'').toLowerCase();
+  plist.innerHTML='';
+  PERFIS.filter(p=>p.nome.toLowerCase().includes(term)||String(p.id).includes(term)).forEach(p=>{
+    const el=document.createElement('div');
+    el.className='pitem'+(selected&&selected.id===p.id?' active':'');
+    const c=col(p.id);
+    el.innerHTML=`<div class="pav" style="background:${c}18;color:${c};border:1px solid ${c}35">${initials(p.nome)}</div><div class="pinfo"><div class="pname">${p.nome}</div><div class="pid">ID #${p.id}</div></div><div class="parrow">›</div>`;
+    el.onclick=()=>selectProfile(p);
+    plist.appendChild(el);
+  });
+}
+
+search.addEventListener('input',e=>renderProfiles(e.target.value));
+
+function selectProfile(p){
+  selected=p;
+  renderProfiles(search.value);
+  document.getElementById('profileCard').classList.add('vis');
+  document.getElementById('cardName').textContent=p.nome;
+  document.getElementById('cardId').textContent='ID #'+p.id;
+  document.getElementById('profileTags').innerHTML=p.tags.split(' ').map(t=>`<span class="tag">${t}</span>`).join('');
+  document.getElementById('emptyState').style.display='none';
+  document.getElementById('resultsContainer').style.display='none';
+  document.getElementById('loadingState').classList.remove('vis');
+}
+
+const slider=document.getElementById('topNSlider');
+const topNVal=document.getElementById('topNVal');
+slider.addEventListener('input',()=>{topN=parseInt(slider.value);topNVal.textContent=topN;});
+
+document.getElementById('btnRun').onclick=function(){
+  if(!selected)return;
+  this.disabled=true;
+  document.getElementById('loadingState').classList.add('vis');
+  document.getElementById('resultsContainer').style.display='none';
+  setTimeout(()=>{
+    const scores=tfidf(TREIN.map(t=>t.tags),selected.tags);
+    scores.sort((a,b)=>b.score-a.score);
+    const top=scores.slice(0,topN);
+    document.getElementById('loadingState').classList.remove('vis');
+    document.getElementById('resultsContainer').style.display='block';
+    document.getElementById('resultsSubtitle').textContent=topN+' recomendações para '+selected.nome;
+    const rc=document.getElementById('recCards');
+    rc.innerHTML='';
+    const rk=['r1','r2','r3'];
+    top.forEach((item,i)=>{
+      const t=TREIN[item.index];
+      const sp=Math.round(item.score*100);
+      const card=document.createElement('div');
+      card.className='rccard';
+      card.style.animationDelay=(i*0.1)+'s';
+      card.innerHTML=`<div class="rank ${rk[i]||'r3'}">${i+1}</div><div class="rinfo"><div class="rtname">${t.titulo}</div><div class="rttags">${t.tags.split(' ').map(tg=>`<span class="rttag">${tg}</span>`).join('')}</div></div><div class="rscore"><div class="snum">${sp}%</div><div class="slbl2">match</div><div class="sbarw"><div class="sbarf" style="width:${sp}%"></div></div></div>`;
+      card.onclick=()=>sendPrompt(`Explique o treinamento "${t.titulo}" e por que é recomendado para ${selected.nome} com tags: ${selected.tags}`);
+      rc.appendChild(card);
+    });
+    document.getElementById('btnRun').disabled=false;
+  },900);
+};
+
+renderProfiles();
+})();
+</script>
